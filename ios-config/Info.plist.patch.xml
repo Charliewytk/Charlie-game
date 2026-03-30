@@ -1,0 +1,44 @@
+<!--
+  iOS Info.plist ADDITIONS
+  ───────────────────────────────────────────────────────────────────────────
+  After running `npx cap add ios`, open ios/App/App/Info.plist and add
+  the following keys inside the root <dict>:
+
+  1. AdMob App ID (REQUIRED for AdMob):
+      <key>GADApplicationIdentifier</key>
+      <string>ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX</string>
+
+  2. App Tracking Transparency (REQUIRED for personalised ads on iOS 14.5+):
+      <key>NSUserTrackingUsageDescription</key>
+      <string>This identifier will be used to show personalised ads that help keep FrontLine free to play.</string>
+
+  3. Disable ATS for your game server (only if using HTTP not HTTPS):
+      <key>NSAppTransportSecurity</key>
+      <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSExceptionDomains</key>
+        <dict>
+          <key>YOUR-SERVER-DOMAIN.com</key>
+          <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+          </dict>
+        </dict>
+      </dict>
+
+  4. Orientation lock (landscape + portrait both fine for our game):
+      <key>UISupportedInterfaceOrientations</key>
+      <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+      </array>
+
+  ── App Store requirements ──────────────────────────────────────────────────
+  • Privacy policy URL: required (add in App Store Connect)
+  • Age rating: 4+ or 9+ (mild cartoon violence)
+  • App category: Games > Strategy
+  • In-app purchases: not required (ads-based monetisation)
+  • Signing: use automatic signing in Xcode with your Apple Developer account
+-->

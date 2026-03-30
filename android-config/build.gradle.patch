@@ -1,0 +1,25 @@
+// ANDROID build.gradle PATCH
+// ───────────────────────────────────────────────────────────────────────────
+// After `npx cap add android`, open android/app/build.gradle and ensure:
+//
+// 1. minSdkVersion is 22 (required for AdMob):
+//    defaultConfig {
+//        minSdkVersion 22
+//        targetSdkVersion 33
+//        ...
+//    }
+//
+// 2. Add to dependencies if not already present (Capacitor adds these):
+//    implementation 'com.google.android.gms:play-services-ads:22.3.0'
+//
+// The @capacitor-community/admob package handles this automatically via
+// Gradle variables. Just ensure the AdMob App ID is correct in
+// AndroidManifest.xml and capacitor.config.json.
+//
+// ── Google Play Store requirements ─────────────────────────────────────────
+// • Target SDK: 33+ (Android 13)
+// • minSdk:     22
+// • App signing: use Play App Signing (upload key via keystore)
+// • Privacy policy URL: required for apps with ads
+// • Content rating: fill in IARC questionnaire (Everyone / Teen)
+// • App category: Games > Strategy

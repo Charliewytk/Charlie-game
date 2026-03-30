@@ -1,0 +1,30 @@
+{
+  "name": "frontline-game",
+  "version": "1.0.0",
+  "description": "FrontLine – Multiplayer Territory Conquest. Web + iOS + Android.",
+  "private": true,
+  "scripts": {
+    "start":        "cd server && node server.js",
+    "dev":          "cd server && npx nodemon server.js",
+    "install:server": "cd server && npm install",
+    "cap:sync":     "npx cap sync",
+    "cap:ios":      "npx cap open ios",
+    "cap:android":  "npx cap open android",
+    "build:ios":    "npx cap sync ios && npx cap open ios",
+    "build:android":"npx cap sync android && npx cap open android",
+    "assets":       "npx @capacitor/assets generate"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^5.0.0",
+    "@capacitor/app":             "^5.0.0",
+    "@capacitor/core":            "^5.0.0",
+    "@capacitor/haptics":         "^5.0.0",
+    "@capacitor/keyboard":        "^5.0.0",
+    "@capacitor/splash-screen":   "^5.0.0",
+    "@capacitor/status-bar":      "^5.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.0",
+    "@capacitor/cli":    "^5.0.0"
+  }
+}

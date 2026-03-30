@@ -1,0 +1,37 @@
+{
+  "appId": "com.frontlinegame.app",
+  "appName": "FrontLine",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["YOUR-SERVER-URL.com"]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#0d0d1a",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "iosSpinnerStyle": "small",
+      "spinnerColor": "#4f8eff"
+    },
+    "StatusBar": {
+      "style": "Dark",
+      "backgroundColor": "#0d0d1a"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "dark",
+      "resizeOnFullScreen": true
+    },
+    "AdMob": {
+      "appId": {
+        "ios":     "ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX",
+        "android": "ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX"
+      },
+      "initializeForTesting": false
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FrontLine – Playing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔</text></svg>" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body class="game-body">
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="load-content">
+      <div class="load-logo">⚔ FrontLine</div>
+      <div class="load-spinner"></div>
+      <p id="loadingMsg">Connecting to server…</p>
+    </div>
+  </div>
+
+  <!-- LOBBY / WAITING ROOM -->
+  <div id="lobbyScreen" class="overlay-screen hidden">
+    <div class="lobby-card">
+      <h2>⚔ FrontLine</h2>
+      <p id="lobbyStatus">Waiting for players…</p>
+      <div id="playerList" class="player-list"></div>
+      <div id="countdownDisplay" class="countdown hidden">
+        Game starts in <span id="countdownNum">10</span>s
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME CONTAINER -->
+  <div id="gameContainer" class="game-container hidden">
+    <!-- MAIN CANVAS -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- BOTTOM AD BANNER (small, non-intrusive) -->
+    <div id="adBanner" class="in-game-ad" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block;height:50px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="4444444444"
+           data-ad-format="fixed"
+           data-ad-width="320"
+           data-ad-height="50"></ins>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hud">
+      <!-- Top bar -->
+      <div class="hud-top">
+        <div class="hud-player-info">
+          <div id="hudColorDot" class="color-dot"></div>
+          <span id="hudName">You</span>
+        </div>
+        <div class="hud-stats">
+          <span title="Territory">🗺 <span id="hudTerritory">0</span></span>
+          <span title="Troops">⚔ <span id="hudTroops">0</span></span>
+        </div>
+        <div id="hudTimer" class="hud-timer">5:00</div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div id="leaderboard" class="leaderboard"></div>
+
+      <!-- Kill feed -->
+      <div id="killFeed" class="kill-feed"></div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chatBox" class="chat-box hidden">
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Chat…" maxlength="120" autocomplete="off" />
+        <button id="chatSend">Send</button>
+      </div>
+    </div>
+
+    <!-- CHAT TOGGLE -->
+    <button id="chatToggle" class="chat-toggle" title="Chat (Enter)">💬</button>
+
+    <!-- MINI MAP -->
+    <canvas id="miniMap" class="mini-map" title="Mini-map (M)"></canvas>
+
+    <!-- ZOOM HINT (shown briefly) -->
+    <div id="zoomHint" class="zoom-hint hidden">
+      <span>🔍 Scroll to zoom &nbsp;·&nbsp; Right-drag to pan</span>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameOverScreen" class="overlay-screen hidden">
+    <div class="game-over-card">
+      <div id="goResult" class="go-result"></div>
+      <h2 id="goTitle">Game Over</h2>
+      <div id="goStats" class="go-stats"></div>
+
+      <!-- Interstitial ad slot (between games) -->
+      <div id="interstitialAd" class="interstitial-ad" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="5555555555"
+             data-ad-format="rectangle"
+             data-ad-width="300"
+             data-ad-height="250"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <div class="go-actions">
+        <button id="rematchBtn" class="btn-play">▶ Play Again</button>
+        <a href="/" class="btn-secondary">← Menu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUTORIAL OVERLAY (shown to first-time players) -->
+  <div id="tutorialOverlay" class="tutorial-overlay hidden">
+    <div class="tutorial-card">
+      <h3 id="tutTitle">Welcome to FrontLine!</h3>
+      <p  id="tutText"></p>
+      <div class="tut-arrows">
+        <button id="tutPrev" class="btn-secondary">← Back</button>
+        <button id="tutNext" class="btn-play">Next →</button>
+      </div>
+      <div id="tutDots" class="tut-dots"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tutorial.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
